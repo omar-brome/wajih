@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-sand-50 text-slate-900 antialiased;
+}
+
+/* Proper Arabic typography — not just a mirrored layout */
+[dir="rtl"] body,
+[dir="rtl"] {
+  font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .font-display {
+  letter-spacing: 0;
+}
+
+/* Arabic question text rendered inside an otherwise-LTR page */
+.ar-text {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+
+@keyframes pulse-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.typing-dot {
+  animation: pulse-dot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
